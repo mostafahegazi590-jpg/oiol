@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OIL CAPTIN TOURS | متابعة غيار الزيت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes btnPulseGlow {
+            0% {
+                transform: scale(0.96);
+                box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+            }
+        }
+        @keyframes oilGlowPulse {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(16, 185, 129, 0.45), 0 0 28px rgba(16, 185, 129, 0.22);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(16, 185, 129, 0.75), 0 0 38px rgba(16, 185, 129, 0.38);
+            }
+        }
+        .oil-glow-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff;
+            border: 1px solid rgba(167, 243, 208, 0.7);
+            animation: oilGlowPulse 2.2s infinite ease-in-out;
+        }
+        .oil-glow-btn:hover {
+            filter: brightness(1.06);
+        }
+        button,
+        [role="button"] {
+            transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        button:active,
+        [role="button"]:active,
+        button.btn-pressed,
+        [role="button"].btn-pressed {
+            animation: btnPulseGlow 0.28s ease-out;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.98); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.18s ease-out;
+        }
+        .egypt-plate {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #0f172a;
+            box-shadow: inset 0 0 0 1.5px #ffffff, 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+        .egypt-plate-header {
+            background: #eab308;
+            color: #0f172a;
+            border-bottom: 1.5px solid #0f172a;
+        }
+        .hero-banner-img {
+            background-image: url('https://cdn.imagetourls.com/uploads/tyImg/NBkDiY2j.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f6f9] text-slate-900">
+
+    <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200/90 sticky top-0 z-30 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <img
+                    src="https://cdn.imagetourls.com/uploads/tyImg/NBkDiY2j.jpg"
+                    alt="OIL CAPTIN TOURS"
+                    class="w-11 h-11 rounded-xl object-cover border border-slate-200 shadow-xs shrink-0"
+                >
+                <div>
+                    <h1 class="text-base sm:text-lg font-black text-slate-900 leading-tight tracking-tight">OIL CAPTIN TOURS</h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-slate-500">متابعة غيار الزيت • <span id="liveTodayText" class="text-blue-700 font-bold"></span></p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="toggleManagerBtn" onclick="onClickManagerPageBtn()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold transition cursor-pointer shadow-xs">
+                    مدير التشغيل
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- شاشة الترحيب (3 ثوانٍ ثم تفتح التطبيق تلقائياً) -->
+    <section id="welcomeHeroView" class="relative w-full min-h-[calc(100vh-65px)] hero-banner-img flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-slate-950/65"></div>
+        <div class="relative z-10 max-w-4xl w-full mx-auto px-4 py-10 text-center space-y-6 animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white text-xs sm:text-sm font-bold">
+                <span>نظام متابعة الأسطول وغيار الزيت</span>
+            </div>
+
+            <h2 dir="ltr" class="text-4xl sm:text-6xl md:text-7xl font-black tracking-wider text-white drop-shadow-lg uppercase">
+                OIL CAPTIN TOURS
+            </h2>
+
+            <p class="max-w-xl mx-auto text-sm sm:text-base font-medium text-slate-100/95 leading-relaxed">
+                متابعة فورية لقراءات العدادات ومواعيد تغيير الزيت بمزامنة تلقائية مستمرة.
+            </p>
+        </div>
+    </section>
+
+    <main id="mainAppContainer" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+        <!-- الصفحة الأولى: شاشة قائد سيارة -->
+        <div id="quickModeView" class="space-y-5">
+            <section id="selectorSection" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="carSearchInput" class="block text-xs sm:text-sm font-extrabold text-slate-800">
+                        بحث برقم السيارة أو اسم قائد سيارة (<span id="fleetCountBadge" class="text-blue-700">23</span> سيارة):
+                    </label>
+                </div>
+
+                <div class="relative">
+                    <input
+                        type="text"
+                        inputmode="numeric"
+                        id="carSearchInput"
+                        oninput="onSearchCar()"
+                        placeholder="اكتب رقم السيارة (مثال: 756 أو 9122)..."
+                        class="w-full pr-4 pl-20 py-3 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-lg font-extrabold text-slate-900 placeholder:text-slate-400 placeholder:font-semibold focus:outline-none focus:border-blue-700 focus:bg-white transition"
+                    >
+                    <button type="button" id="clearSearchBtn" onclick="clearSearchInput()" class="hidden absolute inset-y-1.5 left-1.5 px-3.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold cursor-pointer">
+                        إغلاق
+                    </button>
+                </div>
+            </section>
+
+            <section id="driversRosterSection" class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900">لوحات السيارات</h2>
+                        <p class="text-xs font-medium text-slate-500 mt-0.5">اضغط على لوحة السيارة لكتابة اسم قائد سيارة والقراءة الحالية ومعرفة المتبقي</p>
+                    </div>
+                </div>
+
+                <div id="driversRosterList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </section>
+        </div>
+
+        <!-- الصفحة الثانية: مدير التشغيل -->
+        <section id="managerPageView" class="hidden space-y-5 animate-pop">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-black text-slate-900">مدير التشغيل</h2>
+                    <p class="text-xs font-semibold text-slate-500 mt-0.5">
+                        تاريخ اليوم الحالي: <span id="managerDateFull" class="text-blue-700 font-bold"></span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openAddCarModal()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer shadow-xs">
+                        + إضافة سيارة جديدة
+                    </button>
+                    <button type="button" onclick="lockAndExitManagerPage()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                        خروج وقفل
+                    </button>
+                </div>
+            </div>
+
+            <div id="managerListContainer" class="space-y-5">
+                <div id="managerSummaryBar" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+                <div id="managerFilterBar" class="bg-white rounded-2xl p-3.5 border border-slate-200/90 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 scroll-mt-20">
+                    <input
+                        type="text"
+                        id="mgrSearchInput"
+                        oninput="renderManagerCards()"
+                        placeholder="ابحث برقم السيارة أو اسم قائد سيارة..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-blue-700 focus:bg-white"
+                    >
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setMgrFilter('all', true)" id="flt_all" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white cursor-pointer">الكل</button>
+                        <button type="button" onclick="setMgrFilter('healthy', true)" id="flt_healthy" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">سليمة ومنتظمة</button>
+                        <button type="button" onclick="setMgrFilter('oil', true)" id="flt_oil" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">تحتاج زيت</button>
+                    </div>
+                </div>
+
+                <div id="managerCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-36"></div>
+            </div>
+
+            <div id="managerFocusedCarContainer" class="hidden scroll-mt-20"></div>
+        </section>
+
+    </main>
+
+    <!-- نافذة كلمة مرور مدير التشغيل -->
+    <div id="managerPasswordModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 animate-pop">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-base sm:text-lg font-black text-slate-900">دخول مدير التشغيل</h3>
+                <button type="button" onclick="closeModal('managerPasswordModal')" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 text-sm font-extrabold cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="verifyManagerPassword(event)" class="space-y-4">
+                <div>
+                    <label for="managerPasswordInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">أدخل رمز المرور:</label>
+                    <input
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="8"
+                        id="managerPasswordInput"
+                        required
+                        placeholder="••••"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-2xl font-black tracking-[0.4em] text-center text-slate-900 focus:border-blue-700 focus:outline-none"
+                    >
+                    <p id="managerPasswordError" class="hidden mt-2 text-xs font-extrabold text-rose-700">رمز المرور غير صحيح.</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeModal('managerPasswordModal')" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-extrabold cursor-pointer">دخول</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة قائد سيارة: لوجو الصورة + اسم قائد سيارة + القراءة الحالية وحساب المتبقي -->
+    <div id="carDetailsModal" class="hidden fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div id="carDetailsModalContent" class="w-full max-w-lg my-auto animate-pop"></div>
+    </div>
+
+    <!-- نافذة إضافة / تعديل كارت السيارة في مدير التشغيل فقط -->
+    <div id="managerCarFormModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="mgrFormTitle" class="text-base sm:text-lg font-black text-slate-900">تعديل كارت السيارة</h3>
+                <button type="button" onclick="closeModal('managerCarFormModal')" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 text-sm font-extrabold cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="submitManagerCarForm(event)" class="space-y-3.5">
+                <input type="hidden" id="mgrEditingCarId" value="">
+
+                <div>
+                    <label for="mgrCarNumberInput" class="block text-xs font-extrabold text-slate-700 mb-1">رقم السيارة (اللوحة):</label>
+                    <input type="text" id="mgrCarNumberInput" required placeholder="مثال: 756" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 focus:border-blue-700 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="mgrDriverNameInput" class="block text-xs font-extrabold text-slate-700 mb-1">اسم قائد سيارة:</label>
+                    <input type="text" id="mgrDriverNameInput" placeholder="اكتب اسم قائد سيارة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 focus:border-blue-700 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mgrLastOilInput" class="block text-xs font-extrabold text-slate-700 mb-1">قراءة آخر غيار زيت (كم):</label>
+                        <input type="text" inputmode="numeric" id="mgrLastOilInput" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 focus:border-blue-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="mgrCurrentKmInput" class="block text-xs font-extrabold text-slate-700 mb-1">القراءة الحالية (كم):</label>
+                        <input type="text" inputmode="numeric" id="mgrCurrentKmInput" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 focus:border-blue-700 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="closeModal('managerCarFormModal')" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-extrabold cursor-pointer">حفظ الكارت</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف في مدير التشغيل فقط -->
+    <div id="singleCarActionModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-rose-800 text-xs font-black">
+                ! رسالة تحذير هامة
+            </div>
+            <h3 id="singleActionTitle" class="text-lg font-black text-slate-900">تأكيد الحذف</h3>
+            <p id="singleActionDesc" class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed"></p>
+            <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="closeModal('singleCarActionModal')" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 cursor-pointer">إلغاء</button>
+                <button type="button" id="singleActionConfirmBtn" onclick="executeSingleCarAction()" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastBox" class="fixed bottom-4 left-4 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span id="toastIcon" class="text-emerald-400">✓</span>
+            <span id="toastText">تم الحفظ والمزامنة تلقائياً</span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'captin_tours_oil_fleet_fb_v8';
+        const LOGO_IMG_URL = 'https://cdn.imagetourls.com/uploads/tyImg/NBkDiY2j.jpg';
+        const CYCLE_KM = 10000;
+        const WARNING_KM = 2000;
+        const SPLASH_DURATION_MS = 3000;
+        const MANAGER_PASSCODE = '0000';
+        const SYNC_INTERVAL_MS = 2000;
+
+        const FIREBASE_DB_URL = 'https://oil-caption-tours-default-rtdb.firebaseio.com';
+        const FIREBASE_NODE = 'cars_v2';
+
+        const DEFAULT_CAR_NUMBERS = [
+            "756", "9122", "427", "429", "739", "741", "742", "743",
+            "432", "467", "469", "473", "475", "476", "485", "938",
+            "937", "468", "549", "471", "472", "924", "925"
+        ];
+
+        let cars = [];
+        let selectedCarId = '';
+        let justSavedBanner = false;
+        let isManagerUnlocked = false;
+        let isManagerPageOpen = false;
+        let isWelcomeHeroOpen = true;
+        let splashTimerId = null;
+        let mgrFocusedCarId = '';
+        let mgrFilterMode = 'all';
+        let pendingSingleAction = { type: '', carId: '' };
+        let isSyncInFlight = false;
+
+        function enterFleetQuickView() {
+            if (splashTimerId) {
+                clearTimeout(splashTimerId);
+                splashTimerId = null;
+            }
+            isWelcomeHeroOpen = false;
+            isManagerPageOpen = false;
+            mgrFocusedCarId = '';
+            document.getElementById('welcomeHeroView').classList.add('hidden');
+            document.getElementById('mainAppContainer').classList.remove('hidden');
+            document.getElementById('managerPageView').classList.add('hidden');
+            document.getElementById('quickModeView').classList.remove('hidden');
+            document.getElementById('toggleManagerBtn').textContent = 'مدير التشغيل';
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToElement(elementId) {
+            setTimeout(() => {
+                const el = document.getElementById(elementId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 60);
+        }
+
+        function setupButtonPressGlow() {
+            const triggerGlow = (el) => {
+                if (!el) return;
+                el.classList.remove('btn-pressed');
+                void el.offsetWidth;
+                el.classList.add('btn-pressed');
+                clearTimeout(el._glowTimer);
+                el._glowTimer = setTimeout(() => {
+                    el.classList.remove('btn-pressed');
+                }, 320);
+            };
+
+            document.addEventListener('pointerdown', (e) => {
+                const btn = e.target.closest('button, [role="button"]');
+                if (btn) triggerGlow(btn);
+            }, { passive: true });
+
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('button, [role="button"]');
+                if (btn) triggerGlow(btn);
+            }, { passive: true });
+        }
+
+        function getTodayLocalDate() {
+            const now = new Date();
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+
+        function getTodayISOString() {
+            const d = getTodayLocalDate();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDateTimeArabic(isoOrDate) {
+            try {
+                const d = isoOrDate ? new Date(isoOrDate) : new Date();
+                if (Number.isNaN(d.getTime())) return String(isoOrDate || '');
+                return d.toLocaleString('ar-EG', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch (e) {
+                return String(isoOrDate || '');
+            }
+        }
+
+        function recordOilChangeHistory(car, oilKm, dateIso = new Date().toISOString(), forceNewEntry = false) {
+            if (!car) return;
+            if (!Array.isArray(car.oilHistory)) car.oilHistory = [];
+            const kmNum = parseKm(oilKm);
+            if (kmNum <= 0 && car.oilHistory.length > 0) return;
+
+            const topEntry = car.oilHistory[0];
+            if (!forceNewEntry && topEntry && parseKm(topEntry.km) === kmNum && String(topEntry.date || '').slice(0, 10) === String(dateIso).slice(0, 10)) {
+                return;
+            }
+
+            car.oilHistory.unshift({
+                id: 'oil_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                km: kmNum,
+                nextKm: kmNum + CYCLE_KM,
+                date: dateIso
+            });
+            car.oilHistory = car.oilHistory.slice(0, 25);
+        }
+
+        function updateLiveClockDisplay() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('ar-EG', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const headerEl = document.getElementById('liveTodayText');
+            const mgrEl = document.getElementById('managerDateFull');
+            if (headerEl) headerEl.textContent = formatted;
+            if (mgrEl) mgrEl.textContent = `${formatted} (${getTodayISOString()})`;
+        }
+
+        function toEnglishDigits(val) {
+            if (val === null || val === undefined) return '';
+            return String(val)
+                .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+                .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶٧٨٩'.indexOf(d)]);
+        }
+
+        function toArabicDigits(val) {
+            return String(val || '').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+        }
+
+        function escapeHtmlAttr(val) {
+            return String(val || '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function parseKm(val) {
+            const cleaned = toEnglishDigits(val).replace(/[^\d]/g, '');
+            const num = parseInt(cleaned, 10);
+            return Number.isNaN(num) ? 0 : num;
+        }
+
+        function fmt(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function buildInitialCars() {
+            return DEFAULT_CAR_NUMBERS.map((num, idx) => ({
+                id: 'car_' + num,
+                carNumber: num,
+                driverName: '',
+                orderIndex: idx,
+                lastOilKm: 0,
+                currentKm: 0,
+                lastRecordedKm: 0,
+                updatedAt: '',
+                oilHistory: []
+            }));
+        }
+
+        function loadCarsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    const fresh = buildInitialCars();
+                    saveCarsToStorage(fresh);
+                    return fresh;
+                }
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) {
+                    const fresh = buildInitialCars();
+                    saveCarsToStorage(fresh);
+                    return fresh;
+                }
+                return parsed.map((c, idx) => {
+                    const lastOil = parseKm(c.lastOilKm);
+                    const current = parseKm(c.currentKm);
+                    const recorded = Math.max(lastOil, current, parseKm(c.lastRecordedKm));
+                    const hist = Array.isArray(c.oilHistory)
+                        ? c.oilHistory.map((h, hIdx) => ({
+                            id: h.id || ('oil_hist_' + hIdx + '_' + parseKm(h.km)),
+                            km: parseKm(h.km),
+                            nextKm: parseKm(h.nextKm) || (parseKm(h.km) + CYCLE_KM),
+                            date: h.date || c.updatedAt || ''
+                        })).filter(h => h.km > 0)
+                        : [];
+                    if (hist.length === 0 && lastOil > 0) {
+                        hist.push({
+                            id: 'oil_init_' + lastOil,
+                            km: lastOil,
+                            nextKm: lastOil + CYCLE_KM,
+                            date: c.updatedAt || getTodayISOString()
+                        });
+                    }
+                    return {
+                        id: c.id || ('car_' + String(c.carNumber).trim()),
+                        carNumber: String(c.carNumber || '').trim(),
+                        driverName: String(c.driverName || c.driver || '').trim(),
+                        orderIndex: typeof c.orderIndex === 'number' ? c.orderIndex : idx,
+                        lastOilKm: lastOil,
+                        currentKm: current,
+                        lastRecordedKm: recorded,
+                        updatedAt: c.updatedAt || '',
+                        oilHistory: hist
+                    };
+                }).filter(c => c.carNumber !== '');
+            } catch (e) {
+                return buildInitialCars();
+            }
+        }
+
+        function saveCarsToStorage(list = cars) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function isCloudConfigured() {
+            return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('https://'));
+        }
+
+        function getFirebaseNodeUrl(carId = '') {
+            const base = FIREBASE_DB_URL.replace(/\/+$/, '');
+            if (carId) {
+                return `${base}/${FIREBASE_NODE}/${encodeURIComponent(String(carId).trim())}.json`;
+            }
+            return `${base}/${FIREBASE_NODE}.json`;
+        }
+
+        function isUserEditingForm() {
+            const active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) {
+                return true;
+            }
+            const modalIds = ['carDetailsModal', 'managerPasswordModal', 'managerCarFormModal', 'singleCarActionModal'];
+            return modalIds.some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        function applyRemoteMap(remoteObj) {
+            if (!remoteObj || typeof remoteObj !== 'object') return;
+            const keys = Object.keys(remoteObj).filter(k => String(k).trim() !== '');
+            if (keys.length === 0) return;
+
+            const mergedByNum = new Map();
+            cars.forEach((c, idx) => {
+                mergedByNum.set(c.carNumber, { ...c, orderIndex: typeof c.orderIndex === 'number' ? c.orderIndex : idx });
+            });
+
+            keys.forEach((num, idx) => {
+                const entry = remoteObj[num] || {};
+                const cleanNum = String(entry.carNumber || num).trim();
+                const prev = mergedByNum.get(cleanNum);
+                const remoteDriver = entry.driverName !== undefined
+                    ? String(entry.driverName).trim()
+                    : (entry.driver !== undefined ? String(entry.driver).trim() : (prev ? prev.driverName : ''));
+                const remoteLastOil = parseKm(entry.lastOilKm !== undefined ? entry.lastOilKm : entry.lastOil);
+                const remoteCurrent = parseKm(entry.currentKm !== undefined ? entry.currentKm : entry.current);
+                const remoteUpdated = entry.updatedAt ? String(entry.updatedAt) : (prev ? prev.updatedAt : '');
+                const historyList = Array.isArray(prev && prev.oilHistory) ? [...prev.oilHistory] : [];
+
+                if (remoteLastOil > 0 && !historyList.some(h => parseKm(h.km) === remoteLastOil)) {
+                    historyList.unshift({
+                        id: 'oil_remote_' + remoteLastOil + '_' + idx,
+                        km: remoteLastOil,
+                        nextKm: remoteLastOil + CYCLE_KM,
+                        date: remoteUpdated || getTodayISOString()
+                    });
+                }
+
+                const prevRecorded = prev ? parseKm(prev.lastRecordedKm) : 0;
+                const mergedRecorded = Math.max(prevRecorded, remoteLastOil, remoteCurrent);
+
+                mergedByNum.set(cleanNum, {
+                    id: 'car_' + cleanNum,
+                    carNumber: cleanNum,
+                    driverName: remoteDriver,
+                    orderIndex: prev ? prev.orderIndex : (cars.length + idx),
+                    lastOilKm: remoteLastOil,
+                    currentKm: remoteCurrent,
+                    lastRecordedKm: mergedRecorded,
+                    updatedAt: remoteUpdated,
+                    oilHistory: historyList.slice(0, 25)
+                });
+            });
+
+            const nextList = Array.from(mergedByNum.values()).sort((a, b) => a.orderIndex - b.orderIndex);
+            if (JSON.stringify(cars) !== JSON.stringify(nextList)) {
+                cars = nextList;
+                saveCarsToStorage(cars);
+                if (!isUserEditingForm()) {
+                    renderAll();
+                }
+            }
+        }
+
+        async function syncFromCloud() {
+            if (!isCloudConfigured() || isSyncInFlight) return;
+            isSyncInFlight = true;
+            try {
+                const res = await fetch(`${getFirebaseNodeUrl()}?t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    applyRemoteMap(data);
+                }
+            } catch (e) {
+            } finally {
+                isSyncInFlight = false;
+            }
+        }
+
+        async function pushCarToCloud(car) {
+            if (!isCloudConfigured() || !car || !car.carNumber) return;
+            const s = getCarStats(car);
+            try {
+                await fetch(getFirebaseNodeUrl(car.carNumber), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        carNumber: car.carNumber,
+                        driverName: car.driverName || '',
+                        lastOilKm: s.lastOil,
+                        currentKm: s.current,
+                        updatedAt: car.updatedAt || new Date().toISOString()
+                    })
+                });
+            } catch (e) {}
+        }
+
+        async function deleteCarFromCloud(carNumber) {
+            if (!isCloudConfigured() || !carNumber) return;
+            try {
+                await fetch(getFirebaseNodeUrl(carNumber), { method: 'DELETE' });
+                await syncFromCloud();
+            } catch (e) {}
+        }
+
+        function getCarStats(car, customCurrentKm = null) {
+            const lastOil = parseKm(car.lastOilKm);
+            const current = customCurrentKm !== null ? parseKm(customCurrentKm) : parseKm(car.currentKm);
+            const nextOil = lastOil + CYCLE_KM;
+            const driven = Math.max(0, current - lastOil);
+            const remaining = nextOil - current;
+            const progressPct = Math.min(100, Math.max(0, Math.round((driven / CYCLE_KM) * 100)));
+
+            let level = 'safe';
+            let statusLabel = 'سليمة';
+            if (remaining <= 0) {
+                level = 'danger';
+                statusLabel = 'تجاوزت الـ 10 آلاف';
+            } else if (remaining <= WARNING_KM) {
+                level = 'warning';
+                statusLabel = 'اقترب الموعد';
+            }
+
+            return { lastOil, current, nextOil, driven, remaining, progressPct, level, statusLabel };
+        }
+
+        function initApp() {
+            setupButtonPressGlow();
+            updateLiveClockDisplay();
+            cars = loadCarsFromStorage();
+            renderAll();
+            syncFromCloud();
+
+            splashTimerId = setTimeout(() => {
+                enterFleetQuickView();
+            }, SPLASH_DURATION_MS);
+
+            setInterval(() => {
+                if (!document.hidden && isCloudConfigured()) {
+                    syncFromCloud();
+                }
+            }, SYNC_INTERVAL_MS);
+
+            setInterval(() => {
+                updateLiveClockDisplay();
+                if (!isUserEditingForm()) {
+                    renderAll();
+                }
+            }, 60000);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    updateLiveClockDisplay();
+                    if (isCloudConfigured()) {
+                        syncFromCloud();
+                    } else if (!isUserEditingForm()) {
+                        renderAll();
+                    }
+                }
+            });
+        }
+
+        function renderAll() {
+            const badge = document.getElementById('fleetCountBadge');
+            if (badge) badge.textContent = cars.length;
+
+            if (isWelcomeHeroOpen) return;
+
+            renderDriversRoster();
+            renderSelectedCarCard();
+            if (isManagerPageOpen && isManagerUnlocked) {
+                renderManagerPage();
+            }
+        }
+
+        function renderDriverBadgeBelowPlate(driverText) {
+            const clean = String(driverText || '').trim();
+            if (clean) {
+                return `
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50/80 border border-blue-200/80 text-slate-900 max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+                        <span class="text-[11px] font-bold text-blue-800 shrink-0">قائد سيارة:</span>
+                        <span class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtmlAttr(clean)}</span>
+                    </div>
+                `;
+            }
+            return `
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-slate-400 text-xs font-semibold">
+                    <span>لم يُعيّن قائد سيارة</span>
+                </div>
+            `;
+        }
+
+        function renderDriversRoster() {
+            const container = document.getElementById('driversRosterList');
+            if (!container) return;
+
+            const query = toEnglishDigits(document.getElementById('carSearchInput').value).trim().toLowerCase();
+            const filtered = cars.filter(car => {
+                if (!query) return true;
+                const numMatch = car.carNumber.toLowerCase().includes(query);
+                const driverMatch = String(car.driverName || '').toLowerCase().includes(query);
+                return numMatch || driverMatch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full py-8 text-center text-xs sm:text-sm font-bold text-slate-500">
+                        لا توجد سيارات مطابقة للبحث.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(car => {
+                const arabicNum = toArabicDigits(car.carNumber);
+                const driverText = String(car.driverName || '').trim();
+                const stats = getCarStats(car);
+
+                return `
+                    <div
+                        onclick="selectCar('${car.id}')"
+                        title="اضغط لكتابة اسم قائد سيارة والقراءة الحالية ومعرفة المتبقي"
+                        class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-blue-400 hover:shadow-xs transition cursor-pointer flex items-center justify-between gap-2.5"
+                    >
+                        <div class="space-y-2 min-w-0 flex-1">
+                            <div class="egypt-plate rounded-xl overflow-hidden w-32 select-none">
+                                <div class="egypt-plate-header px-2 py-0.5 flex items-center justify-between text-[9px] font-extrabold">
+                                    <span>مصر</span>
+                                    <span>EGYPT</span>
+                                </div>
+                                <div class="grid grid-cols-2 divide-x divide-x-reverse divide-slate-900 py-1.5 px-1 text-center text-slate-900">
+                                    <div class="font-black text-sm sm:text-base leading-none">${arabicNum}</div>
+                                    <div class="font-black text-sm sm:text-base leading-none">${car.carNumber}</div>
+                                </div>
+                            </div>
+
+                            ${renderDriverBadgeBelowPlate(driverText)}
+                        </div>
+
+                        <div class="text-left shrink-0">
+                            <span class="block text-[10px] font-bold text-slate-400">باقي</span>
+                            <span class="block text-xs sm:text-sm font-black ${stats.remaining <= 0 ? 'text-rose-700' : 'text-blue-700'}">${fmt(stats.remaining)} كم</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function onClickManagerPageBtn() {
+            if (isManagerPageOpen) {
+                lockAndExitManagerPage();
+                return;
+            }
+            if (isManagerUnlocked) {
+                openManagerPageView();
+                return;
+            }
+            openManagerPasswordModal();
+        }
+
+        function openManagerPasswordModal() {
+            const modal = document.getElementById('managerPasswordModal');
+            const input = document.getElementById('managerPasswordInput');
+            const err = document.getElementById('managerPasswordError');
+            if (!modal || !input) return;
+
+            input.value = '';
+            if (err) err.classList.add('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 80);
+        }
+
+        function verifyManagerPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('managerPasswordInput');
+            const err = document.getElementById('managerPasswordError');
+            const entered = toEnglishDigits(input ? input.value : '').trim();
+
+            if (entered === MANAGER_PASSCODE) {
+                isManagerUnlocked = true;
+                closeModal('managerPasswordModal');
+                openManagerPageView();
+                showToast('تم فتح مدير التشغيل');
+            } else {
+                if (err) err.classList.remove('hidden');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+            }
+        }
+
+        function openManagerPageView() {
+            if (!isManagerUnlocked) {
+                openManagerPasswordModal();
+                return;
+            }
+            if (splashTimerId) {
+                clearTimeout(splashTimerId);
+                splashTimerId = null;
+            }
+            isWelcomeHeroOpen = false;
+            isManagerPageOpen = true;
+            mgrFocusedCarId = '';
+            selectedCarId = '';
+            closeModal('carDetailsModal');
+            document.getElementById('welcomeHeroView').classList.add('hidden');
+            document.getElementById('mainAppContainer').classList.remove('hidden');
+            document.getElementById('quickModeView').classList.add('hidden');
+            document.getElementById('managerPageView').classList.remove('hidden');
+            document.getElementById('toggleManagerBtn').textContent = 'الصفحة الأولى';
+            renderManagerPage();
+        }
+
+        function lockAndExitManagerPage() {
+            isManagerUnlocked = false;
+            isManagerPageOpen = false;
+            mgrFocusedCarId = '';
+            closeModal('managerCarFormModal');
+            closeModal('singleCarActionModal');
+            enterFleetQuickView();
+        }
+
+        function focusManagerCar(carId) {
+            if (!isManagerUnlocked) return;
+            mgrFocusedCarId = carId;
+            renderManagerPage();
+            jumpToElement('managerFocusedCarContainer');
+        }
+
+        function backToAllManagerCars() {
+            mgrFocusedCarId = '';
+            renderManagerPage();
+            jumpToElement('managerListContainer');
+        }
+
+        function setMgrFilter(mode, shouldScroll = false) {
+            mgrFilterMode = mode;
+            ['all', 'healthy', 'oil'].forEach(key => {
+                const btn = document.getElementById('flt_' + key);
+                if (!btn) return;
+                if (key === mode) {
+                    btn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer';
+                }
+            });
+            renderManagerCards();
+            if (shouldScroll) {
+                jumpToElement('managerCardsGrid');
+            }
+        }
+
+        function renderManagerPage() {
+            if (!isManagerUnlocked) return;
+            updateLiveClockDisplay();
+            const listContainer = document.getElementById('managerListContainer');
+            const focusedContainer = document.getElementById('managerFocusedCarContainer');
+
+            if (mgrFocusedCarId) {
+                const car = cars.find(c => c.id === mgrFocusedCarId);
+                if (!car) {
+                    mgrFocusedCarId = '';
+                } else {
+                    listContainer.classList.add('hidden');
+                    focusedContainer.classList.remove('hidden');
+                    renderManagerFocusedCar(car);
+                    return;
+                }
+            }
+
+            focusedContainer.classList.add('hidden');
+            focusedContainer.innerHTML = '';
+            listContainer.classList.remove('hidden');
+
+            const total = cars.length;
+            let oilDueCount = 0;
+            let healthyCount = 0;
+
+            cars.forEach(c => {
+                const s = getCarStats(c);
+                if (s.level !== 'safe') oilDueCount++;
+                else healthyCount++;
+            });
+
+            document.getElementById('managerSummaryBar').innerHTML = `
+                <div onclick="setMgrFilter('all', true)" class="bg-white hover:bg-slate-50 rounded-2xl p-3.5 border border-slate-200/90 cursor-pointer transition">
+                    <div class="text-xs font-bold text-slate-500">إجمالي السيارات</div>
+                    <div class="text-2xl font-black text-slate-900 mt-1">${total} سيارة</div>
+                </div>
+                <div onclick="setMgrFilter('healthy', true)" class="bg-white hover:bg-emerald-50/40 rounded-2xl p-3.5 border border-emerald-200/80 cursor-pointer transition">
+                    <div class="text-xs font-bold text-emerald-700">سليمة ومنتظمة</div>
+                    <div class="text-2xl font-black text-emerald-700 mt-1">${healthyCount} سيارة</div>
+                </div>
+                <div onclick="setMgrFilter('oil', true)" class="bg-white hover:bg-amber-50/40 rounded-2xl p-3.5 border border-amber-200/80 cursor-pointer transition">
+                    <div class="text-xs font-bold text-amber-700">تنبيهات غيار الزيت</div>
+                    <div class="text-2xl font-black text-amber-700 mt-1">${oilDueCount} سيارة</div>
+                </div>
+            `;
+
+            renderManagerCards();
+        }
+
+        function renderManagerFocusedCar(car) {
+            const s = getCarStats(car);
+            const arabicNum = toArabicDigits(car.carNumber);
+            const container = document.getElementById('managerFocusedCarContainer');
+
+            let oilBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            if (s.level === 'warning') oilBadge = 'bg-amber-100 text-amber-900 border-amber-300';
+            if (s.level === 'danger') oilBadge = 'bg-rose-100 text-rose-800 border-rose-300';
+
+            const history = Array.isArray(car.oilHistory) ? car.oilHistory : [];
+            const historyHtml = history.length > 0
+                ? history.map((item, i) => `
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md font-black ${i === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">${i === 0 ? 'الأحدث' : '#' + (i + 1)}</span>
+                            <span class="font-black text-slate-900">${fmt(item.km)} كم</span>
+                            <span class="text-slate-400">•</span>
+                            <span class="font-bold text-blue-700">التالي: ${fmt(item.nextKm || (parseKm(item.km) + CYCLE_KM))} كم</span>
+                        </div>
+                        <span class="font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">${formatDateTimeArabic(item.date)}</span>
+                    </div>
+                `).join('')
+                : `<div class="text-xs font-bold text-slate-500 bg-white px-3.5 py-3 rounded-xl border border-slate-200">لا توجد تواريخ غيار زيت مسجلة بعد لهذه السيارة.</div>`;
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 border border-blue-300 shadow-lg space-y-5 animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${oilBadge}">
+                            ${s.remaining < 0 ? '🚨 ' : ''}الزيت: ${s.statusLabel}
+                        </span>
+                        <button type="button" onclick="backToAllManagerCars()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+                            ← العودة لكل الكروت
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="egypt-plate rounded-xl overflow-hidden w-36 sm:w-44 shrink-0 select-none">
+                                <div class="egypt-plate-header px-2.5 py-1 flex items-center justify-between text-[10px] sm:text-[11px] font-black tracking-wider">
+                                    <span>مصر</span>
+                                    <span>EGYPT</span>
+                                </div>
+                                <div class="grid grid-cols-2 divide-x divide-x-reverse divide-slate-900 py-2 px-1 text-center text-slate-900">
+                                    <div class="font-black text-xl sm:text-2xl leading-none">${arabicNum}</div>
+                                    <div class="font-black text-xl sm:text-2xl leading-none tracking-tight">${car.carNumber}</div>
+                                </div>
+                            </div>
+                            ${renderDriverBadgeBelowPlate(car.driverName)}
+                        </div>
+                        <div class="text-xs font-bold text-slate-500">
+                            بيانات سيارة رقم <strong class="text-slate-900 text-sm">${car.carNumber}</strong>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div>
+                            <span class="text-slate-500 font-bold block">عداد آخر تغيير:</span>
+                            <span class="font-black text-slate-900 text-base mt-0.5 block">${fmt(s.lastOil)} كم</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-bold block">عداد التغيير القادم:</span>
+                            <span class="font-black text-blue-800 text-base mt-0.5 block">${fmt(s.nextOil)} كم</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-bold block">القراءة الحالية / المتبقي:</span>
+                            <span class="font-black ${s.remaining <= 0 ? 'text-rose-700' : 'text-blue-700'} text-base mt-0.5 block">
+                                ${fmt(s.current)} كم (${s.remaining < 0 ? `🚨 متجاوز ${fmt(Math.abs(s.remaining))}` : (s.remaining === 0 ? 'موعد الغيار' : `باقي ${fmt(s.remaining)}`)})
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- أرشيف تغيير الزيت في آخر الكارت -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs sm:text-sm font-black text-slate-900">أرشيف تواريخ آخر تغيير زيت (الوقت والتاريخ)</h4>
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">${history.length} سجل</span>
+                        </div>
+                        <div class="space-y-2 max-h-56 overflow-y-auto">
+                            ${historyHtml}
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                        <button type="button" onclick="shareOnWhatsAppApp('${car.id}')" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-extrabold shadow-xs transition cursor-pointer">
+                            مشاركة واتساب
+                        </button>
+
+                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="markOilChangedNow('${car.id}')" class="flex-1 sm:flex-initial py-3 px-4 rounded-xl oil-glow-btn text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                تغيير الزيت
+                            </button>
+                            <button type="button" onclick="openEditManagerCarModal('${car.id}')" class="flex-1 sm:flex-initial py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                تعديل كارت السيارة
+                            </button>
+                            <button type="button" onclick="askSingleCarAction('delete', '${car.id}')" class="flex-1 sm:flex-initial py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+                                حذف السيارة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderManagerCards() {
+            const grid = document.getElementById('managerCardsGrid');
+            const query = toEnglishDigits(document.getElementById('mgrSearchInput').value).trim().toLowerCase();
+
+            const filtered = cars.filter(car => {
+                if (query) {
+                    const numMatch = car.carNumber.toLowerCase().includes(query);
+                    const driverMatch = String(car.driverName || '').toLowerCase().includes(query);
+                    if (!numMatch && !driverMatch) return false;
+                }
+                const s = getCarStats(car);
+                if (mgrFilterMode === 'oil') return s.level !== 'safe';
+                if (mgrFilterMode === 'healthy') return s.level === 'safe';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-sm font-bold text-slate-500">
+                        لا توجد سيارات مطابقة للبحث أو الفلتر الحالي.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(car => {
+                const s = getCarStats(car);
+                const arabicNum = toArabicDigits(car.carNumber);
+
+                let oilBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                if (s.level === 'warning') oilBadge = 'bg-amber-100 text-amber-900 border-amber-300';
+                if (s.level === 'danger') oilBadge = 'bg-rose-100 text-rose-800 border-rose-300';
+
+                return `
+                    <div
+                        onclick="focusManagerCar('${car.id}')"
+                        class="bg-white hover:bg-blue-50/30 rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-blue-300 shadow-2xs transition cursor-pointer flex items-center justify-between gap-3"
+                    >
+                        <div class="space-y-1.5 min-w-0">
+                            <div class="egypt-plate rounded-xl overflow-hidden w-32 shrink-0 select-none">
+                                <div class="egypt-plate-header px-2 py-0.5 flex items-center justify-between text-[9px] font-extrabold">
+                                    <span>مصر</span>
+                                    <span>EGYPT</span>
+                                </div>
+                                <div class="grid grid-cols-2 divide-x divide-x-reverse divide-slate-900 py-1.5 px-1 text-center text-slate-900">
+                                    <div class="font-black text-base leading-none">${arabicNum}</div>
+                                    <div class="font-black text-base leading-none">${car.carNumber}</div>
+                                </div>
+                            </div>
+                            ${renderDriverBadgeBelowPlate(car.driverName)}
+                        </div>
+
+                        <div class="flex flex-col items-end gap-1.5 text-right">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${oilBadge}">
+                                ${s.remaining < 0 ? '🚨 ' : ''}الزيت: ${s.statusLabel}
+                            </span>
+                            <span class="text-[11px] font-bold text-blue-700 pt-0.5">إدارة وتغيير زيت ←</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddCarModal() {
+            if (!isManagerUnlocked) return;
+            document.getElementById('mgrFormTitle').textContent = 'إضافة سيارة جديدة';
+            document.getElementById('mgrEditingCarId').value = '';
+            document.getElementById('mgrCarNumberInput').value = '';
+            document.getElementById('mgrDriverNameInput').value = '';
+            document.getElementById('mgrLastOilInput').value = '0';
+            document.getElementById('mgrCurrentKmInput').value = '0';
+            document.getElementById('managerCarFormModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('mgrCarNumberInput').focus(), 100);
+        }
+
+        function openEditManagerCarModal(carId) {
+            if (!isManagerUnlocked) return;
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('mgrFormTitle').textContent = `تعديل كارت سيارة ${car.carNumber}`;
+            document.getElementById('mgrEditingCarId').value = car.id;
+            document.getElementById('mgrCarNumberInput').value = car.carNumber;
+            document.getElementById('mgrDriverNameInput').value = car.driverName || '';
+            document.getElementById('mgrLastOilInput').value = String(parseKm(car.lastOilKm));
+            document.getElementById('mgrCurrentKmInput').value = String(parseKm(car.currentKm));
+            document.getElementById('managerCarFormModal').classList.remove('hidden');
+        }
+
+        async function submitManagerCarForm(e) {
+            e.preventDefault();
+            if (!isManagerUnlocked) return;
+
+            const editingId = document.getElementById('mgrEditingCarId').value;
+            const rawNum = toEnglishDigits(document.getElementById('mgrCarNumberInput').value).trim();
+            if (!rawNum) return;
+
+            const driverName = String(document.getElementById('mgrDriverNameInput').value || '').trim();
+            const lastOil = parseKm(document.getElementById('mgrLastOilInput').value);
+            const current = Math.max(lastOil, parseKm(document.getElementById('mgrCurrentKmInput').value));
+            const nowIso = new Date().toISOString();
+
+            const duplicate = cars.find(c => c.carNumber === rawNum && c.id !== editingId);
+            if (duplicate) {
+                showToast(`رقم السيارة (${rawNum}) موجود بالفعل في القائمة`, true);
+                return;
+            }
+
+            if (editingId) {
+                const car = cars.find(c => c.id === editingId);
+                if (car) {
+                    const oldNum = car.carNumber;
+                    const prevOil = parseKm(car.lastOilKm);
+                    car.carNumber = rawNum;
+                    car.id = 'car_' + rawNum;
+                    car.driverName = driverName;
+                    car.lastOilKm = lastOil;
+                    car.currentKm = current;
+                    car.lastRecordedKm = Math.max(lastOil, current);
+                    car.updatedAt = nowIso;
+                    if (lastOil > 0 && lastOil !== prevOil) {
+                        recordOilChangeHistory(car, lastOil, nowIso, true);
+                    }
+                    if (selectedCarId === editingId) selectedCarId = car.id;
+                    if (mgrFocusedCarId === editingId) mgrFocusedCarId = car.id;
+                    saveCarsToStorage();
+                    renderAll();
+                    closeModal('managerCarFormModal');
+                    if (oldNum !== rawNum) await deleteCarFromCloud(oldNum);
+                    await pushCarToCloud(car);
+                    await syncFromCloud();
+                    showToast(`تم تعديل كارت سيارة ${rawNum} ومزامنته`);
+                }
+            } else {
+                const newCar = {
+                    id: 'car_' + rawNum,
+                    carNumber: rawNum,
+                    driverName: driverName,
+                    orderIndex: cars.length,
+                    lastOilKm: lastOil,
+                    currentKm: current,
+                    lastRecordedKm: Math.max(lastOil, current),
+                    updatedAt: nowIso,
+                    oilHistory: []
+                };
+                if (lastOil > 0) {
+                    recordOilChangeHistory(newCar, lastOil, nowIso, true);
+                }
+                cars.push(newCar);
+                saveCarsToStorage();
+                renderAll();
+                closeModal('managerCarFormModal');
+                await pushCarToCloud(newCar);
+                await syncFromCloud();
+                showToast(`تمت إضافة السيارة ${rawNum} ومزامنتها`);
+            }
+        }
+
+        function askSingleCarAction(type, carId) {
+            if (!isManagerUnlocked) return;
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            pendingSingleAction = { type, carId };
+            const titleEl = document.getElementById('singleActionTitle');
+            const descEl = document.getElementById('singleActionDesc');
+            const btnEl = document.getElementById('singleActionConfirmBtn');
+
+            titleEl.textContent = `حذف سيارة ${car.carNumber} نهائياً؟`;
+            descEl.textContent = `تحذير: سيتم حذف كارت السيارة ${car.carNumber} بالكامل من القائمة ومن قاعدة البيانات.`;
+            btnEl.textContent = 'نعم، احذف السيارة';
+            btnEl.className = 'flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer';
+
+            document.getElementById('singleCarActionModal').classList.remove('hidden');
+        }
+
+        async function executeSingleCarAction() {
+            if (!isManagerUnlocked) return;
+            const { type, carId } = pendingSingleAction;
+            const car = cars.find(c => c.id === carId);
+            if (!car) {
+                closeModal('singleCarActionModal');
+                return;
+            }
+
+            if (type === 'delete') {
+                const deletedNum = car.carNumber;
+                cars = cars.filter(c => c.id !== carId);
+                if (selectedCarId === carId) selectedCarId = '';
+                if (mgrFocusedCarId === carId) mgrFocusedCarId = '';
+                saveCarsToStorage(cars);
+                renderAll();
+                closeModal('singleCarActionModal');
+                await deleteCarFromCloud(deletedNum);
+                showToast(`تم حذف السيارة ${deletedNum}`);
+            }
+
+            pendingSingleAction = { type: '', carId: '' };
+        }
+
+        function onSearchCar() {
+            const input = document.getElementById('carSearchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const raw = input.value;
+            const norm = toEnglishDigits(raw).trim();
+
+            if (raw.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            renderDriversRoster();
+            if (!norm) return;
+
+            let match = cars.find(c => c.carNumber === norm);
+            if (!match) {
+                match = cars.find(c => c.carNumber.includes(norm));
+            }
+
+            if (match && match.id !== selectedCarId) {
+                selectedCarId = match.id;
+                justSavedBanner = false;
+                renderAll();
+            }
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById('carSearchInput');
+            input.value = '';
+            selectedCarId = '';
+            justSavedBanner = false;
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            closeModal('carDetailsModal');
+            renderDriversRoster();
+        }
+
+        function selectCar(carId) {
+            selectedCarId = carId;
+            justSavedBanner = false;
+            const car = cars.find(c => c.id === carId);
+            if (car) {
+                const input = document.getElementById('carSearchInput');
+                input.value = car.carNumber;
+                document.getElementById('clearSearchBtn').classList.remove('hidden');
+            }
+            renderAll();
+            setTimeout(() => {
+                const inp = document.getElementById('driverNameQuickInput') || document.getElementById('currentKmInput');
+                if (inp) inp.focus();
+            }, 80);
+        }
+
+        function closeSelectedCard() {
+            selectedCarId = '';
+            justSavedBanner = false;
+            closeModal('carDetailsModal');
+            renderDriversRoster();
+        }
+
+        function updateRemainingPreview(carId) {
+            const car = cars.find(c => c.id === carId);
+            const input = document.getElementById('currentKmInput');
+            const box = document.getElementById('remainingResultBox');
+            const titleEl = document.getElementById('remainingTitle');
+            const valEl = document.getElementById('remainingValue');
+            const nextEl = document.getElementById('remainingNextKm');
+            if (!car || !input || !box) return;
+
+            const rawVal = toEnglishDigits(input.value).trim();
+            const effectiveCurrent = rawVal === '' ? parseKm(car.currentKm) : parseKm(rawVal);
+            const s = getCarStats(car, effectiveCurrent);
+
+            let boxStyle = 'bg-blue-50/70 border-blue-200 text-slate-900';
+            let valStyle = 'text-blue-700';
+            if (s.level === 'warning') {
+                boxStyle = 'bg-amber-50 border-amber-300 text-amber-950';
+                valStyle = 'text-amber-700';
+            } else if (s.level === 'danger') {
+                boxStyle = 'bg-rose-50 border-rose-300 text-rose-950';
+                valStyle = 'text-rose-700';
+            }
+
+            let titleText = 'باقي قد إيه على تغيير الزيت:';
+            let valText = `${fmt(s.remaining)} كم`;
+            if (s.remaining === 0) {
+                titleText = 'وصلت لعداد تغيير الزيت:';
+                valText = '0 كم (موعد الغيار)';
+            } else if (s.remaining < 0) {
+                titleText = 'متجاوز موعد تغيير الزيت بـ:';
+                valText = `🚨 ${fmt(Math.abs(s.remaining))} كم`;
+            }
+
+            box.className = `rounded-xl p-4 border ${boxStyle} flex flex-wrap items-center justify-between gap-2 transition`;
+            if (titleEl) titleEl.textContent = titleText;
+            if (valEl) {
+                valEl.textContent = valText;
+                valEl.className = `text-xl sm:text-2xl font-black ${valStyle}`;
+            }
+            if (nextEl) {
+                nextEl.textContent = `التغيير القادم: ${fmt(s.nextOil)} كم`;
+            }
+        }
+
+        function renderSelectedCarCard() {
+            const modal = document.getElementById('carDetailsModal');
+            const content = document.getElementById('carDetailsModalContent');
+            const car = cars.find(c => c.id === selectedCarId);
+
+            if (!car || isManagerPageOpen || isWelcomeHeroOpen) {
+                modal.classList.add('hidden');
+                content.innerHTML = '';
+                return;
+            }
+
+            modal.classList.remove('hidden');
+            const s = getCarStats(car);
+            const arabicPlateNum = toArabicDigits(car.carNumber);
+
+            let boxStyle = 'bg-blue-50/70 border-blue-200 text-slate-900';
+            let valStyle = 'text-blue-700';
+            let statusBadgeStyle = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+
+            if (s.level === 'warning') {
+                boxStyle = 'bg-amber-50 border-amber-300 text-amber-950';
+                valStyle = 'text-amber-700';
+                statusBadgeStyle = 'bg-amber-100 text-amber-900 border-amber-300';
+            } else if (s.level === 'danger') {
+                boxStyle = 'bg-rose-50 border-rose-300 text-rose-950';
+                valStyle = 'text-rose-700';
+                statusBadgeStyle = 'bg-rose-100 text-rose-800 border-rose-300';
+            }
+
+            let titleText = 'باقي قد إيه على تغيير الزيت:';
+            let valText = `${fmt(s.remaining)} كم`;
+            if (s.remaining === 0) {
+                titleText = 'وصلت لعداد تغيير الزيت:';
+                valText = '0 كم (موعد الغيار)';
+            } else if (s.remaining < 0) {
+                titleText = 'متجاوز موعد تغيير الزيت بـ:';
+                valText = `🚨 ${fmt(Math.abs(s.remaining))} كم`;
+            }
+
+            content.innerHTML = `
+                <div class="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 shadow-2xl space-y-4">
+
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <img
+                                src="${LOGO_IMG_URL}"
+                                alt="OIL CAPTIN TOURS"
+                                class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0"
+                            >
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold border ${statusBadgeStyle}">
+                                ${s.remaining < 0 ? '🚨 ' : ''}حالة الزيت: ${s.statusLabel}
+                            </span>
+                        </div>
+                        <button type="button" onclick="closeSelectedCard()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+                            <span>✕</span>
+                            <span>إغلاق</span>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="egypt-plate rounded-xl overflow-hidden w-36 shrink-0 select-none">
+                                <div class="egypt-plate-header px-2.5 py-1 flex items-center justify-between text-[10px] sm:text-[11px] font-black tracking-wider">
+                                    <span>مصر</span>
+                                    <span>EGYPT</span>
+                                </div>
+                                <div class="grid grid-cols-2 divide-x divide-x-reverse divide-slate-900 py-1.5 px-1 text-center text-slate-900">
+                                    <div class="font-black text-lg sm:text-xl leading-none">${arabicPlateNum}</div>
+                                    <div class="font-black text-lg sm:text-xl leading-none tracking-tight">${car.carNumber}</div>
+                                </div>
+                            </div>
+                            ${renderDriverBadgeBelowPlate(car.driverName)}
+                        </div>
+
+                        <div class="text-left text-xs font-bold text-slate-500">
+                            <div>آخر تغيير زيت: <strong class="text-slate-900">${fmt(s.lastOil)} كم</strong></div>
+                            <div class="mt-1">التغيير القادم: <strong class="text-blue-700">${fmt(s.nextOil)} كم</strong></div>
+                        </div>
+                    </div>
+
+                    <form onsubmit="saveCurrentReading(event, '${car.id}')" class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
+                        <div>
+                            <label for="driverNameQuickInput" class="block text-xs sm:text-sm font-extrabold text-slate-900 mb-1">
+                                اسم قائد سيارة:
+                            </label>
+                            <input
+                                type="text"
+                                id="driverNameQuickInput"
+                                value="${escapeHtmlAttr(car.driverName || '')}"
+                                placeholder="اكتب اسم قائد سيارة..."
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm sm:text-base font-extrabold text-slate-900 focus:outline-none focus:border-blue-700 transition"
+                            >
+                        </div>
+
+                        <label for="currentKmInput" class="block text-xs sm:text-sm font-extrabold text-slate-900">
+                            القراءة الحالية:
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input
+                                type="text"
+                                inputmode="numeric"
+                                id="currentKmInput"
+                                required
+                                oninput="updateRemainingPreview('${car.id}')"
+                                value="${s.current > 0 ? s.current : ''}"
+                                placeholder="اكتب القراءة الحالية..."
+                                class="flex-1 px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xl font-extrabold text-slate-900 text-center focus:outline-none focus:border-blue-700 transition"
+                            >
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-extrabold shadow-xs transition cursor-pointer shrink-0">
+                                حفظ ومزامنة
+                            </button>
+                        </div>
+
+                        ${justSavedBanner ? `
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+                                ✓ تم الحفظ والمزامنة تلقائياً
+                            </div>
+                        ` : ''}
+                    </form>
+
+                    <div id="remainingResultBox" class="rounded-xl p-4 border ${boxStyle} flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="remainingTitle" class="text-xs font-bold opacity-80 block">${titleText}</span>
+                            <span id="remainingValue" class="text-xl sm:text-2xl font-black ${valStyle}">${valText}</span>
+                        </div>
+                        <span id="remainingNextKm" class="text-xs font-extrabold text-slate-700 bg-white/90 px-3 py-1.5 rounded-lg border border-slate-200/80">
+                            التغيير القادم: ${fmt(s.nextOil)} كم
+                        </span>
+                    </div>
+
+                </div>
+            `;
+        }
+
+        async function saveCurrentReading(e, carId) {
+            e.preventDefault();
+            const car = cars.find(c => c.id === carId);
+            const input = document.getElementById('currentKmInput');
+            const driverInput = document.getElementById('driverNameQuickInput');
+            if (!car || !input) return;
+
+            const newCurrent = parseKm(input.value);
+            if (driverInput) {
+                car.driverName = String(driverInput.value || '').trim();
+            }
+            car.currentKm = newCurrent;
+            car.lastRecordedKm = Math.max(parseKm(car.lastRecordedKm), parseKm(car.lastOilKm), newCurrent);
+            car.updatedAt = new Date().toISOString();
+            justSavedBanner = true;
+
+            saveCarsToStorage();
+            renderAll();
+            await pushCarToCloud(car);
+            await syncFromCloud();
+            showToast(`تم حفظ بيانات السيارة ${car.carNumber} ومزامنتها`);
+        }
+
+        async function markOilChangedNow(carId) {
+            if (!isManagerUnlocked) return;
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            const oilKm = Math.max(parseKm(car.currentKm), parseKm(car.lastOilKm));
+            const nowIso = new Date().toISOString();
+
+            car.lastOilKm = oilKm;
+            car.currentKm = oilKm;
+            car.lastRecordedKm = Math.max(parseKm(car.lastRecordedKm), oilKm);
+            car.updatedAt = nowIso;
+            recordOilChangeHistory(car, oilKm, nowIso, true);
+
+            saveCarsToStorage();
+            renderAll();
+            await pushCarToCloud(car);
+            await syncFromCloud();
+            showToast(`تم تسجيل تغيير الزيت للسيارة ${car.carNumber} عند ${fmt(oilKm)} كم`);
+        }
+
+        function buildCarShareMessage(car) {
+            const s = getCarStats(car);
+
+            let remainingLine = `المتبقي: ${fmt(s.remaining)} كم`;
+            if (s.remaining === 0) {
+                remainingLine = 'المتبقي: 0 كم (موعد الغيار)';
+            } else if (s.remaining < 0) {
+                remainingLine = `متجاوز بـ: ${fmt(Math.abs(s.remaining))} كم`;
+            }
+
+            const formattedDate = car.updatedAt
+                ? formatDateTimeArabic(car.updatedAt)
+                : formatDateTimeArabic(new Date());
+
+            const lines = [
+                'OIL CAPTIN TOURS',
+                'تقرير متابعة غيار الزيت',
+                `رقم السيارة: ${car.carNumber}`
+            ];
+
+            if (car.driverName) {
+                lines.push(`قائد سيارة: ${car.driverName}`);
+            }
+
+            lines.push(
+                `عداد آخر تغيير: ${fmt(s.lastOil)} كم`,
+                `عداد التغيير القادم: ${fmt(s.nextOil)} كم`,
+                `القراءة الحالية: ${fmt(s.current)} كم`,
+                remainingLine,
+                `آخر تحديث: ${formattedDate}`
+            );
+
+            return lines.join('\n');
+        }
+
+        function fallbackCopyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch (e) {
+                ok = false;
+            }
+            document.body.removeChild(textarea);
+            return ok;
+        }
+
+        function shareOnWhatsAppApp(carId) {
+            if (!isManagerUnlocked) return;
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            const message = buildCarShareMessage(car);
+            fallbackCopyText(message);
+
+            const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+            const shareUrl = isMobile
+                ? `whatsapp://send?text=${encodeURIComponent(message)}`
+                : `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+
+            window.open(shareUrl, '_blank', 'noopener,noreferrer');
+            showToast('تم فتح واتساب وتقرير الزيت جاهز للمشاركة');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastText');
+            const icon = document.getElementById('toastIcon');
+
+            text.textContent = msg;
+            icon.textContent = isError ? '🚨' : '✓';
+            icon.className = isError ? 'text-rose-400 font-extrabold' : 'text-emerald-400 font-extrabold';
+
+            box.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        window.addEventListener('click', (e) => {
+            const detailsModal = document.getElementById('carDetailsModal');
+            if (e.target === detailsModal) {
+                closeSelectedCard();
+            }
+            ['managerPasswordModal', 'managerCarFormModal', 'singleCarActionModal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (e.target === el) closeModal(id);
+            });
+        });
+
+        window.onload = function() {
+            initApp();
+        };
+    </script>
+</body>
+</html>
